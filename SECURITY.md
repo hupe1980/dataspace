@@ -1,6 +1,6 @@
 # Security policy
 
-dataspace will read messages sent by other parties. On any input, each of these is a bug;
+dataspace reads messages sent by other parties. On any input, each of these is a bug;
 please report it privately:
 
 - a panic, a hang, or unbounded memory;

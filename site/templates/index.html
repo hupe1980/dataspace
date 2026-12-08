@@ -5,6 +5,16 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ config.title | json_encode | safe }},
+  "url": "{{ config.base_url }}/",
+  "description": {{ config.description | json_encode | safe }},
+  "inLanguage": "en"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
     {%- for item in section.extra.faq %}
@@ -22,22 +32,58 @@
 {% block content %}
 <div class="wrap">
   <section class="hero">
-    <p class="eyebrow">Rust library · MIT or Apache-2.0</p>
+    <p class="eyebrow">Rust library · Dataspace Protocol 2025-1 · MIT or Apache-2.0</p>
     <h1>The Dataspace Protocol for Rust</h1>
     <p class="lede">Catalog, contract negotiation and transfer process as sans-I/O state machines,
-      with DCAT catalogues and ODRL policies. Reserved: version 0.0.1 has no API yet.</p>
+      with DCAT 3 catalogs and ODRL 2.2 policies. For providers and consumers, tested against the
+      protocol's own test kit, and free of any HTTP stack, database or runtime.</p>
     <p class="install"><code>cargo add dataspace</code></p>
     <div class="cta">
-      <a class="btn btn-primary" href="{{ get_url(path='@/docs/status.md') }}">Status</a>
-      <a class="btn" href="{{ config.extra.repository }}">Source</a>
+      <a class="btn btn-primary" href="{{ get_url(path='@/docs/introduction.md') }}">Get started</a>
+      <a class="btn" href="{{ config.extra.docs_rs }}">API reference</a>
+      <a class="btn" href="{{ config.extra.repository }}">GitHub</a>
+    </div>
+    <ul class="facts">
+      <li><strong>65/65</strong> DSP TCK tests</li>
+      <li><strong>both</strong> roles</li>
+      <li><strong>no_std</strong> + alloc</li>
+      <li><strong>0</strong> unsafe</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="why">
+    <h2 id="why">Why dataspace</h2>
+    <div class="grid">
+      {%- for f in section.extra.features %}
+      <a class="card card-link" href="{{ get_url(path=f.link) }}">
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+      </a>
+      {%- endfor %}
     </div>
   </section>
 
-  <section aria-labelledby="faq">
+  <section aria-labelledby="how" class="split">
+    <div>
+      <h2 id="how">One message, one step</h2>
+      <p>Your server receives a message and authenticates its sender. The crate decodes it
+        strictly, checks it against the protocol's state machine and the process you stored,
+        and returns the next state, the reply and the message to send. You store the state, then
+        send. A crash never loses what the peer was told.</p>
+      <p>Where the protocol leaves a choice to you, such as agreeing to a request or starting a
+        transfer, the process names the decision and offers only the moves the protocol allows.</p>
+      <p><a href="{{ get_url(path='@/docs/introduction.md') }}">How it fits together →</a></p>
+    </div>
+    <div>{{ section.content | safe }}</div>
+  </section>
+
+  <section aria-labelledby="faq" class="faq">
     <h2 id="faq">Questions</h2>
     {%- for item in section.extra.faq %}
-    <h3>{{ item.q }}</h3>
-    <p>{{ item.a }}</p>
+    <details{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <p>{{ item.a }}</p>
+    </details>
     {%- endfor %}
   </section>
 </div>

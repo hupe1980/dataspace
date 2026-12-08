@@ -14,5 +14,5 @@
   <text x="170" y="138" font-family="Helvetica Neue, Arial, sans-serif" font-size="52" font-weight="700" fill="#e8e8e3">dataspace</text>
   <text x="80" y="265" font-family="Helvetica Neue, Arial, sans-serif" font-size="66" font-weight="700" fill="#e8e8e3">The Dataspace Protocol for Rust</text>
   <text x="80" y="335" font-family="Helvetica Neue, Arial, sans-serif" font-size="34" fill="#a8a89f">catalog · contract negotiation · transfer · DCAT · ODRL · sans-I/O</text>
-  <text x="80" y="400" font-family="Menlo, Consolas, monospace" font-size="30" fill="#7aa7ff">cargo add dataspace</text>
+  <text x="80" y="400" font-family="Menlo, Consolas, monospace" font-size="30" fill="#7aa7ff">DSP 2025-1 · both roles · DSP TCK 65/65</text>
 </svg>

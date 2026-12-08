@@ -1,0 +1,30 @@
+[package]
+name = "dataspace-connector-example"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A Dataspace Protocol connector built on the dataspace crate: the harness the DSP TCK runs against"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+dataspace = { path = "../.." }
+# Plain JSON for the management API and the TCK's trigger bodies.
+serde_json = "1"
+# The connector's I/O, which the crate leaves to its caller: an HTTP server, an HTTP client,
+# a clock (std) and random bytes.
+tiny_http = "0.12"
+ureq = "3"
+getrandom = "0.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+
+[dev-dependencies]
+# The DSP TCK image in Docker (tests/tck.rs, ignored by default: `just tck`).
+testcontainers = { version = "0.28", features = ["blocking"] }

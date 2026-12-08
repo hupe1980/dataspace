@@ -1,9 +1,9 @@
 [package]
 name = "dataspace"
-version = "0.0.1"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
-description = "The Eclipse Dataspace Protocol for Rust, sans-I/O: catalog, contract negotiation and transfer process as state machines, with DCAT catalogues and ODRL policies"
+description = "The Eclipse Dataspace Protocol for Rust, sans-I/O: catalog, contract negotiation and transfer process as state machines, with DCAT catalogs and ODRL policies"
 documentation = "https://docs.rs/dataspace"
 homepage = "https://hupe1980.github.io/dataspace/"
 repository = "https://github.com/hupe1980/dataspace"
@@ -11,9 +11,18 @@ readme = "README.md"
 license = "MIT OR Apache-2.0"
 keywords = ["dataspace", "dsp", "odrl", "dcat", "data-sharing"]
 categories = ["network-programming", "data-structures", "no-std"]
-include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE", "/site/content/docs/*.md"]
 
 [dependencies]
+# JSON without `std`: a strict value (duplicate keys refused) and the encoder. No derive.
+serde = { version = "1.0.220", default-features = false, features = ["alloc"] }
+serde_json = { version = "1.0.140", default-features = false, features = ["alloc"] }
+# Data-address tokens are cleared from memory when dropped (volatile writes need `unsafe`).
+zeroize = { version = "1.9.2", default-features = false, features = ["alloc"] }
+
+[features]
+# `testing::Pair`: a consumer and a provider in memory, for this crate's tests and yours.
+testing = []
 
 [package.metadata.docs.rs]
 all-features = true
@@ -28,3 +37,9 @@ unexpected_cfgs = { level = "warn", check-cfg = ["cfg(docsrs)"] }
 pedantic = { level = "warn", priority = -1 }
 module_name_repetitions = "allow"
 must_use_candidate = "allow"
+# assigner/assignee, providerPid/consumerPid: the specification names them so.
+similar_names = "allow"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"

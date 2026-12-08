@@ -52,6 +52,9 @@
   "license": ["https://spdx.org/licenses/MIT.html", "https://spdx.org/licenses/Apache-2.0.html"],
   "url": {{ (config.base_url ~ "/") | json_encode | safe }},
   "version": {{ config.extra.version | json_encode | safe }},
+  "softwareVersion": {{ config.extra.version | json_encode | safe }},
+  "author": { "@type": "Person", "name": {{ config.author | json_encode | safe }}, "url": "https://github.com/{{ config.author }}" },
+  "isAccessibleForFree": true,
   "keywords": "Dataspace Protocol, DSP, Eclipse Dataspace, data space, ODRL, DCAT, contract negotiation, Rust, sans-I/O"
 }
 </script>

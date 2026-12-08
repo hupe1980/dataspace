@@ -1,10 +1,21 @@
 # dataspace
 
 > The Eclipse Dataspace Protocol for Rust, sans-I/O: catalog, contract negotiation and
-> transfer process as state machines, with DCAT 3 catalogues and ODRL 2.2 policies,
-> targeting Dataspace Protocol 2025-1. MIT OR Apache-2.0. Version 0.0.1 reserves the name; it has no API yet.
+> transfer process as state machines, with DCAT 3 catalogs and ODRL 2.2 policies,
+> targeting Dataspace Protocol 2025-1. MIT OR Apache-2.0. It implements the catalog, the
+> contract negotiation, the transfer process and the version document for both roles, and
+> passes all 65 tests of the DSP TCK v1.0.3.
+> Install: `cargo add dataspace`. no_std with alloc, MSRV 1.85.
 
 - Crate: https://crates.io/crates/dataspace
 - API reference: https://docs.rs/dataspace
 - Source: https://github.com/hupe1980/dataspace
+- Introduction: https://hupe1980.github.io/dataspace/docs/introduction/
+- Catalog guide: https://hupe1980.github.io/dataspace/docs/catalog/
+- Contract negotiation guide: https://hupe1980.github.io/dataspace/docs/negotiation/
+- Policies guide: https://hupe1980.github.io/dataspace/docs/policy/
+- Transfer process guide: https://hupe1980.github.io/dataspace/docs/transfer/
+- A connector, and the DSP TCK against it: https://hupe1980.github.io/dataspace/docs/connector/
+- State machines: https://hupe1980.github.io/dataspace/docs/state-machines/
+- Refusal index: https://hupe1980.github.io/dataspace/docs/refusals/
 - Status: https://hupe1980.github.io/dataspace/docs/status/

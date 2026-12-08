@@ -1,0 +1,10 @@
+The JSON files in this directory are the catalog, contract negotiation, transfer process and
+version examples of the Eclipse Dataspace Protocol 2025-1, copied unchanged from
+https://github.com/eclipse-dataspace-protocol-base/DataspaceProtocol at tag 2025-1-err2
+(commit d7d810b276f5f5710ff7a53bff630e2845cc0105),
+artifacts/src/main/resources/catalog/example/, artifacts/src/main/resources/negotiation/example/,
+artifacts/src/main/resources/transfer/example/ and
+artifacts/src/main/resources/common/example/protocol-version.json.
+
+Copyright (c) Eclipse Dataspace Protocol contributors.
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
