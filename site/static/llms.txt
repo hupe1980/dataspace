@@ -1,0 +1,10 @@
+# dataspace
+
+> The Eclipse Dataspace Protocol for Rust, sans-I/O: catalog, contract negotiation and
+> transfer process as state machines, with DCAT catalogues and ODRL policies. MIT OR
+> Apache-2.0. Version 0.0.1 reserves the name; it has no API yet.
+
+- Crate: https://crates.io/crates/dataspace
+- API reference: https://docs.rs/dataspace
+- Source: https://github.com/hupe1980/dataspace
+- Status: https://hupe1980.github.io/dataspace/docs/status/
