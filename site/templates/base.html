@@ -23,8 +23,13 @@
 <meta property="og:description" content="{% block head_og_description %}{{ config.description }}{% endblock %}">
 <meta property="og:url" content="{% block head_og_url %}{{ config.base_url }}/{% endblock %}">
 <meta property="og:locale" content="en">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ get_url(path='og.png') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="dataspace: the Dataspace Protocol for Rust">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{% block head_tw_title %}{{ config.title }}: the Dataspace Protocol for Rust{% endblock %}">
+<meta name="twitter:image" content="{{ get_url(path='og.png') }}">
 <meta name="twitter:description" content="{% block head_tw_description %}{{ config.description }}{% endblock %}">
 
 <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">

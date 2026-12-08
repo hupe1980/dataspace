@@ -4,7 +4,7 @@ template = "index.html"
 
 [[extra.faq]]
 q = "What is the Dataspace Protocol?"
-a = "The Eclipse Dataspace Protocol defines how two participants of a data space find each other's data (catalog), agree on the terms of use (contract negotiation, with ODRL policies) and move the data (transfer process). It is on the ISO/IEC fast track for publicly available specifications."
+a = "The Eclipse Dataspace Protocol defines how two participants of a data space find each other's data (catalog), agree on the terms of use (contract negotiation, with ODRL policies) and move the data (transfer process). Version 2025-1 is the current release; it is being standardised as ISO/IEC 26450."
 
 [[extra.faq]]
 q = "Can I use the dataspace crate today?"
